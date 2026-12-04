@@ -22,6 +22,7 @@
                     <th>Motorista</th>
                     <th>Passageiro</th>
                     <th>Status</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,7 +30,18 @@
                     <td th:text="${solicitacao.carona.origem + ' para ' + solicitacao.carona.destino + ' - ' + solicitacao.carona.disponibilidade}">Carona</td>
                     <td th:text="${solicitacao.carona.motorista.nome}">Motorista</td>
                     <td th:text="${solicitacao.passageiro.nome}">Passageiro</td>
-                    <td th:text="${solicitacao.status}">PENDENTE</td>
+<td>
+                        <select class="status-select"
+                                th:classappend="${solicitacao.status == 'CONFIRMADA'} ? 'status-confirmada' : 'status-pendente'"
+                                onchange="this.className = 'status-select ' + (this.value === 'CONFIRMADA' ? 'status-confirmada' : 'status-pendente')">
+                            <option value="PENDENTE" th:selected="${solicitacao.status == 'PENDENTE'}">PENDENTE</option>
+                            <option value="CONFIRMADA" th:selected="${solicitacao.status == 'CONFIRMADA'}">CONFIRMADA</option>
+                        </select>
+                    </td>
+                    <td>
+                        <a th:href="@{/solicitacoes/editar/{id}(id=${solicitacao.id})}">Editar</a>
+                        <a th:href="@{/solicitacoes/excluir/{id}(id=${solicitacao.id})}">Excluir</a>
+                    </td>
                 </tr>
             </tbody>
         </table>

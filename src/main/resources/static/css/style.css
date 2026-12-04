@@ -292,7 +292,7 @@ main > a:active {
 }
 
 .hero p:last-child {
-  color: #CBD5E1;
+  color: #1E1B4B;
   font-size: 1.02rem;
   max-width: 580px;
 }
@@ -591,6 +591,90 @@ tbody td:last-child {
   font-weight: 700;
   color: var(--cor-primaria);
   background-color: rgba(79, 70, 229, 0.05);
+}
+
+/* ==========================================================================
+   STATUS (PENDENTE / CONFIRMADA) E BOTÕES DE AÇÃO NA TABELA
+   ========================================================================== */
+table select.status-select {
+  width: auto;
+  min-width: 148px;
+  padding: 6px 32px 6px 14px;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 13px;
+  transition: var(--transicao);
+}
+
+/* Pendente — Ardósia translúcido bem suave e neutro */
+table select.status-pendente {
+  background-color: rgba(100, 116, 139, 0.08);
+  color: #475569;
+  border: 1px solid rgba(100, 116, 139, 0.22);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+/* Confirmada — Índigo/Ciano translúcido bem leve combinando com o tema */
+table select.status-confirmada {
+  background-color: rgba(79, 70, 229, 0.08);
+  color: var(--cor-acento);
+  border: 1px solid rgba(79, 70, 229, 0.22);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F46E5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+tbody td:last-child:has(a) {
+  background-color: var(--cor-superficie);
+  white-space: nowrap;
+}
+
+tbody td:last-child a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  margin: 0 3px;
+  border-radius: 11px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transicao);
+}
+
+/* Botão Editar — Gradiente Índigo igual ao botão "Criar solicitação" */
+tbody td:last-child a[href*="/editar"] {
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-acento) 100%);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+}
+
+tbody td:last-child a[href*="/editar"]:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.34);
+}
+
+/* Botão Excluir — Contorno Carmesim que preenche no hover */
+tbody td:last-child a[href*="/excluir"] {
+  background-color: var(--cor-superficie);
+  color: var(--cor-perigo);
+  border: 1px solid #FECDD3;
+}
+
+tbody td:last-child a[href*="/excluir"]:hover {
+  background-color: var(--cor-perigo);
+  color: #FFFFFF;
+  border-color: var(--cor-perigo);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(225, 29, 72, 0.26);
 }
 
 /* ==========================================================================
