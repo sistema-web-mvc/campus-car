@@ -30,7 +30,7 @@
                     <td th:text="${solicitacao.carona.origem + ' para ' + solicitacao.carona.destino + ' - ' + solicitacao.carona.disponibilidade}">Carona</td>
                     <td th:text="${solicitacao.carona.motorista.nome}">Motorista</td>
                     <td th:text="${solicitacao.passageiro.nome}">Passageiro</td>
-<td>
+                    <td>
                         <select class="status-select"
                                 th:classappend="${solicitacao.status == 'CONFIRMADA'} ? 'status-confirmada' : 'status-pendente'"
                                 onchange="this.className = 'status-select ' + (this.value === 'CONFIRMADA' ? 'status-confirmada' : 'status-pendente')">
@@ -38,9 +38,17 @@
                             <option value="CONFIRMADA" th:selected="${solicitacao.status == 'CONFIRMADA'}">CONFIRMADA</option>
                         </select>
                     </td>
-                    <td>
+                     <td>
                         <a th:href="@{/solicitacoes/editar/{id}(id=${solicitacao.id})}">Editar</a>
-                        <a th:href="@{/solicitacoes/excluir/{id}(id=${solicitacao.id})}">Excluir</a>
+                        <form th:action="@{/solicitacoes/excluir/{id}(id=${solicitacao.id})}"
+                              method="post"
+                              style="display: inline; background: none; padding: 0; margin: 0; box-shadow: none; border: none;">
+                            <button type="submit"
+                                    style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px; background: #dc2626; width: auto; min-width: unset;">
+                                Excluir
+                            </button>
+                        </form>
+                    </td>
                     </td>
                 </tr>
             </tbody>

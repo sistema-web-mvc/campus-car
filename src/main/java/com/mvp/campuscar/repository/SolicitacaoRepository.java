@@ -1,13 +1,14 @@
 package com.mvp.campuscar.repository;
 
-import com.mvp.campuscar.model.Carona;
-import com.mvp.campuscar.model.Solicitacao;
-import com.mvp.campuscar.model.Usuario;
+import java.util.List;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.mvp.campuscar.model.Carona;
+import com.mvp.campuscar.model.Solicitacao;
+import com.mvp.campuscar.model.Usuario;
 
 @Repository
 public class SolicitacaoRepository {
@@ -64,5 +65,33 @@ public class SolicitacaoRepository {
                 "JOIN usuarios m ON c.motorista_id = m.id " +
                 "JOIN usuarios p ON s.passageiro_id = p.id";
         return jdbcTemplate.query(sql, rowMapper);
+    }
+
+    public Solicitacao findById(Long id) {
+        String sql = "SELECT s.id, s.carona_id, s.passageiro_id, s.status, " +
+                "c.origem AS carona_origem, c.destino AS carona_destino, " +
+                "c.disponibilidade AS carona_disponibilidade, c.vagas_disponiveis AS carona_vagas, " +
+                "c.motorista_id, m.nome AS motorista_nome, p.nome AS passageiro_nome " +
+                "FROM solicitacoes s " +
+                "JOIN caronas c ON s.carona_id = c.id " +
+                "JOIN usuarios m ON c.motorista_id = m.id " +
+                "JOIN usuarios p ON s.passageiro_id = p.id " +
+                "WHERE s.id = ?";
+        return jdbcTemplate.queryForObject(sql, rowMapper, id);
+    }
+
+    public int update(Solicitacao solicitacao) {
+        String sql = "UPDATE solicitacoes SET carona_id = ?, passageiro_id = ?, status = ? WHERE id = ?";
+        return jdbcTemplate.update(sql,
+                solicitacao.getCaronaId(),
+                solicitacao.getPassageiroId(),
+                solicitacao.getStatus(),
+                solicitacao.getId()
+        );
+    }
+
+    public int deleteById(Long id) {
+        String sql = "DELETE FROM solicitacoes WHERE id = ?";
+        return jdbcTemplate.update(sql, id);
     }
 }

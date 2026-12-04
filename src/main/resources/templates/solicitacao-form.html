@@ -4,20 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <title>Solicitar carona - Campus Car</title>
+    <title th:text="${solicitacao.id != null} ? 'Editar solicitação - Campus Car' : 'Solicitar carona - Campus Car'">Solicitar carona - Campus Car</title>
 </head>
 <body>
     <header th:replace="~{base :: navegacao}"></header>
     <main>
         <a th:href="@{/caronas}">Voltar às caronas</a>
         <a th:href="@{/solicitacoes}">Ver solicitações existentes</a>
-        <h1>Solicitar carona</h1>
+        <h1 th:text="${solicitacao.id != null} ? 'Editar solicitação' : 'Solicitar carona'">Solicitar carona</h1>
         <p th:if="${enviado}">Solicitação enviada com sucesso.</p>
 
         <p th:if="${#lists.isEmpty(caronas)}">Nenhuma carona cadastrada.</p>
         <p th:if="${#lists.isEmpty(passageiros)}">Nenhum passageiro cadastrado.</p>
 
-        <form th:action="@{/solicitacoes/criar}" th:object="${solicitacao}" method="post">
+        <form th:action="${solicitacao.id != null} ? @{/solicitacoes/editar/{id}(id=${solicitacao.id})} : @{/solicitacoes/criar}"
+              th:object="${solicitacao}"
+              method="post">
+            <input type="hidden" th:field="*{id}" />
+
             <label for="caronaId">Carona</label>
             <select id="caronaId" th:field="*{caronaId}">
                 <option value="">Selecione uma carona</option>
@@ -36,8 +40,17 @@
             </select>
             <p th:if="${#fields.hasErrors('passageiroId')}" th:errors="*{passageiroId}"></p>
 
+            <div th:if="${solicitacao.id != null}">
+                <label for="status">Status</label>
+                <select id="status" th:field="*{status}">
+                    <option value="PENDENTE">PENDENTE</option>
+                    <option value="CONFIRMADA">CONFIRMADA</option>
+                </select>
+            </div>
+
             <button type="submit"
-                    th:disabled="${#lists.isEmpty(caronas) or #lists.isEmpty(passageiros)}">
+                    th:disabled="${#lists.isEmpty(caronas) or #lists.isEmpty(passageiros)}"
+                    th:text="${solicitacao.id != null} ? 'Salvar alterações' : 'Enviar solicitação'">
                 Enviar solicitação
             </button>
         </form>
