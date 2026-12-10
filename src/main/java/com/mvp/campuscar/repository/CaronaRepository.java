@@ -1,12 +1,14 @@
 package com.mvp.campuscar.repository;
 
-import com.mvp.campuscar.model.Carona;
-import com.mvp.campuscar.model.Usuario;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.mvp.campuscar.model.Carona;
+import com.mvp.campuscar.model.Usuario;
 
 @Repository
 public class CaronaRepository {
@@ -48,5 +50,31 @@ public class CaronaRepository {
                      "FROM caronas c " +
                      "JOIN usuarios u ON c.motorista_id = u.id";
         return jdbcTemplate.query(sql, rowMapper);
+    }
+
+    public Optional<Carona> findById(Long id) {
+        String sql = "SELECT c.*, u.nome AS motorista_nome " +
+                     "FROM caronas c " +
+                     "JOIN usuarios u ON c.motorista_id = u.id " +
+                     "WHERE c.id = ?";
+        List<Carona> resultados = jdbcTemplate.query(sql, rowMapper, id);
+        return resultados.stream().findFirst();
+    }
+
+    public int update(Carona carona) {
+        String sql = "UPDATE caronas SET motorista_id = ?, origem = ?, destino = ?, disponibilidade = ?, vagas_disponiveis = ? WHERE id = ?";
+        return jdbcTemplate.update(sql,
+            carona.getMotoristaId(),
+            carona.getOrigem(),
+            carona.getDestino(),
+            carona.getDisponibilidade(),
+            carona.getVagasDisponiveis(),
+            carona.getId()
+        );
+    }
+
+    public int deleteById(Long id) {
+        String sql = "DELETE FROM caronas WHERE id = ?";
+        return jdbcTemplate.update(sql, id);
     }
 }

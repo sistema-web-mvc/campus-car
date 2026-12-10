@@ -39,4 +39,17 @@ public class CaronaService {
     public void criarCarona(Carona carona) {
         caronaRepository.save(carona);
     }
+
+    public Carona buscarPorId(Long id) {
+        return caronaRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Carona inválida: " + id));
+    }
+
+    public void atualizarCarona(Carona carona) {
+        caronaRepository.update(carona);
+    }
+
+    public void excluirCarona(Long id) {
+        caronaRepository.deleteById(id);
+    }
 }
