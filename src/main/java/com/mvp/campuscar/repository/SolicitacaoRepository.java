@@ -94,4 +94,10 @@ public class SolicitacaoRepository {
         String sql = "DELETE FROM solicitacoes WHERE id = ?";
         return jdbcTemplate.update(sql, id);
     }
+
+    public boolean existsByCaronaIdAndPassageiroId(Long caronaId, Long passageiroId) {
+        String sql = "SELECT COUNT(*) FROM solicitacoes WHERE carona_id = ? AND passageiro_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, caronaId, passageiroId);
+        return count != null && count > 0;
+    }
 }
