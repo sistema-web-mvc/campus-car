@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <title>Criar carona - Campus Car</title>
+    <title th:text="${carona.id == null} ? 'Criar carona - Campus Car' : 'Editar carona - Campus Car'">Criar carona - Campus Car</title>
 </head>
 <body>
     <header th:replace="~{base :: navegacao}"></header>
     <main>
-        <h1>Criar carona</h1>
-        <form th:action="@{/caronas/criar}" th:object="${carona}" method="post">
+        <h1 th:text="${carona.id == null} ? 'Criar carona' : 'Editar carona'">Criar carona</h1>
+        <form th:action="${carona.id == null} ? @{/caronas/criar} : @{/caronas/editar/{id}(id=${carona.id})}"
+              th:object="${carona}" method="post">
+            <input type="hidden" th:field="*{id}">
+
             <label for="motoristaId">Motorista</label>
             <select id="motoristaId" th:field="*{motoristaId}">
                 <option value="">Selecione um motorista</option>
