@@ -45,6 +45,18 @@ public class CaronaRepository {
         );
     }
 
+    public boolean existsByMotoristaId(Long motoristaId) {
+        String sql = "SELECT COUNT(*) FROM caronas WHERE motorista_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, motoristaId);
+        return count != null && count > 0;
+    }
+
+    public boolean existsByMotoristaIdAndIdNot(Long motoristaId, Long caronaId) {
+        String sql = "SELECT COUNT(*) FROM caronas WHERE motorista_id = ? AND id <> ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, motoristaId, caronaId);
+        return count != null && count > 0;
+    }
+
     public List<Carona> findAll() {
         String sql = "SELECT c.*, u.nome AS motorista_nome " +
                      "FROM caronas c " +

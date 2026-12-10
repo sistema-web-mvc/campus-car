@@ -46,14 +46,20 @@ public class CaronaController {
             return "carona-form";
         }
 
-        caronaService.criarCarona(carona);
+        try {
+            caronaService.criarCarona(carona);
+        } catch (IllegalStateException e) {
+            result.rejectValue("motoristaId", "carona.motoristaId.indisponivel", e.getMessage());
+            model.addAttribute("motoristas", caronaService.motoristasDisponiveis());
+            return "carona-form";
+        }
         return "redirect:/caronas";
     }
 
     @GetMapping("/caronas/editar/{id}")
     public String formularioEdicao(@PathVariable Long id, Model model) {
         model.addAttribute("carona", caronaService.buscarPorId(id));
-        model.addAttribute("motoristas", caronaService.motoristasDisponiveis());
+        model.addAttribute("motoristas", caronaService.motoristasDisponiveis(id));
         return "carona-form";
     }
 
@@ -61,9 +67,9 @@ public class CaronaController {
     public String editar(@PathVariable Long id, @Valid @ModelAttribute("carona") Carona carona,
                          BindingResult result, Model model) {
         carona.setId(id);
-        List<Usuario> motoristas = caronaService.motoristasDisponiveis();
+        List<Usuario> motoristas = caronaService.motoristasDisponiveis(id);
         try {
-            caronaService.validarMotoristaDisponivel(carona.getMotoristaId());
+            caronaService.validarMotoristaDisponivel(carona.getMotoristaId(), id);
         } catch (IllegalStateException e) {
             result.rejectValue("motoristaId", "carona.motoristaId.indisponivel", e.getMessage());
         }
@@ -73,7 +79,13 @@ public class CaronaController {
             return "carona-form";
         }
 
-        caronaService.atualizarCarona(carona);
+        try {
+            caronaService.atualizarCarona(carona);
+        } catch (IllegalStateException e) {
+            result.rejectValue("motoristaId", "carona.motoristaId.indisponivel", e.getMessage());
+            model.addAttribute("motoristas", caronaService.motoristasDisponiveis(id));
+            return "carona-form";
+        }
         return "redirect:/caronas";
     }
 

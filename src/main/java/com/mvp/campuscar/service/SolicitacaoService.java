@@ -71,4 +71,24 @@ public class SolicitacaoService {
 
         return Map.of();
     }
+
+    public Map<String, String> atualizarSolicitacao(Solicitacao solicitacao) {
+        Carona carona = caronaRepository.findById(solicitacao.getCaronaId()).orElse(null);
+        if (carona != null && Objects.equals(carona.getMotoristaId(), solicitacao.getPassageiroId())) {
+            return Map.of("caronaId", "Você não pode solicitar sua própria carona.");
+        }
+
+        if (solicitacaoRepository.existsByCaronaIdAndPassageiroIdExcludingSolicitacaoId(
+                solicitacao.getCaronaId(), solicitacao.getPassageiroId(), solicitacao.getId())) {
+            return Map.of("caronaId", "Este usuário já solicitou esta carona.");
+        }
+
+        try {
+            solicitacaoRepository.update(solicitacao);
+        } catch (DuplicateKeyException e) {
+            return Map.of("caronaId", "Este usuário já solicitou esta carona.");
+        }
+
+        return Map.of();
+    }
 }

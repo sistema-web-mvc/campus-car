@@ -16,7 +16,8 @@ CREATE TABLE caronas (
     disponibilidade VARCHAR(255) NOT NULL,
     vagas_disponiveis INT NOT NULL,
     CONSTRAINT fk_motorista FOREIGN KEY (motorista_id, motorista_is_motorista)
-        REFERENCES usuarios(id, is_motorista)
+        REFERENCES usuarios(id, is_motorista),
+    CONSTRAINT uq_caronas_motorista UNIQUE (motorista_id)
 );
 
 CREATE TABLE solicitacoes (
