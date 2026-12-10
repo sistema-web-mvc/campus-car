@@ -100,4 +100,13 @@ public class SolicitacaoRepository {
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, caronaId, passageiroId);
         return count != null && count > 0;
     }
+
+    public boolean existsByCaronaIdAndPassageiroIdExcludingSolicitacaoId(
+            Long caronaId, Long passageiroId, Long solicitacaoId) {
+        String sql = "SELECT COUNT(*) FROM solicitacoes " +
+                "WHERE carona_id = ? AND passageiro_id = ? AND id <> ?";
+        Integer count = jdbcTemplate.queryForObject(
+                sql, Integer.class, caronaId, passageiroId, solicitacaoId);
+        return count != null && count > 0;
+    }
 }

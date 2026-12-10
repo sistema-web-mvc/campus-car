@@ -126,7 +126,12 @@ public class SolicitacaoController {
         if (solicitacao.getStatus() == null || solicitacao.getStatus().isBlank()) {
             solicitacao.setStatus("PENDENTE");
         }
-        solicitacaoRepository.update(solicitacao);
+        Map<String, String> erros = solicitacaoService.atualizarSolicitacao(solicitacao);
+        if (!erros.isEmpty()) {
+            erros.forEach((campo, mensagem) ->
+                    result.rejectValue(campo, "solicitacao.invalida", mensagem));
+            return "solicitacao-form";
+        }
         return "redirect:/solicitacoes";
     }
 

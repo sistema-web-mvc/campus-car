@@ -23,8 +23,8 @@
             </select>
             <p th:if="${#fields.hasErrors('motoristaId')}" th:errors="*{motoristaId}"></p>
             <p th:if="${#lists.isEmpty(motoristas)}">
-                Cadastre um usuário marcado como motorista antes de criar a carona.
-                <a th:href="@{/usuarios/criar}">Cadastrar usuário</a>
+                Não há motoristas disponíveis. Cada motorista pode ter apenas uma carona cadastrada.
+                <a th:href="@{/usuarios/criar}">Cadastrar outro usuário</a>
             </p>
 
             <label for="origem">Origem</label>
