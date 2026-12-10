@@ -30,6 +30,7 @@
                         <th>Disponibilidade</th>
                         <th>Motorista</th>
                         <th>Vagas disponíveis</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -39,6 +40,10 @@
                         <td th:text="${carona.disponibilidade}">Disponibilidade</td>
                         <td th:text="${carona.motorista.nome}">Motorista</td>
                         <td th:text="${carona.vagasDisponiveis}">0</td>
+                        <td>
+                            <a th:href="@{/caronas/editar/{id}(id=${carona.id})}">Editar</a>
+                            <a th:href="@{/caronas/excluir/{id}(id=${carona.id})}">Excluir</a>
+                        </td>
                     </tr>
                 </tbody>
             </table>
